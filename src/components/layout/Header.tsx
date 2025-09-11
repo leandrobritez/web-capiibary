@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { SITE_CONFIG } from "@/lib/utils";
 import { Menu, X, ChevronDown } from "lucide-react";
@@ -40,10 +41,13 @@ export default function Header() {
           >
             <Link href="/" className="flex items-center space-x-3 group">
               <div className="w-12 h-8 flex items-center justify-center">
-                <img 
+                <Image 
                   src="/images/logo-cooperativa.svg" 
-                  alt="Logo Cooperativa" 
+                  alt="Logo Cooperativa"
+                  width={48}
+                  height={32}
                   className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                  priority
                 />
               </div>
               <span className="text-xl font-bold text-gray-900">

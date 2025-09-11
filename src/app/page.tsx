@@ -2,13 +2,11 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/Button";
 import { ButtonIcon } from "@/components/ui/ButtonIcon";
 import { SITE_CONFIG } from "@/lib/utils";
 import ModernCarousel from "@/components/ui/ModernCarousel";
 import FeatureCard from "@/components/ui/FeatureCard";
 import { Heart, Users, ArrowRight, HandHeart, Calendar, Clock, ChevronLeft, ChevronRight } from 'lucide-react';
-import Link from "next/link";
 
 export default function Home() {
   return (
@@ -240,7 +238,7 @@ const NewsCarousel = () => {
           animate={{ x: -currentSlide * (100 / 3) + "%" }}
           transition={{ type: "spring", stiffness: 300, damping: 30 }}
         >
-          {newsItems.map((news, index) => (
+          {newsItems.map((news) => (
             <motion.div
               key={news.id}
               className="min-w-[calc(33.333%-1rem)] bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden"

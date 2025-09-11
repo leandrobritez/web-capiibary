@@ -3,7 +3,6 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ButtonIcon } from "@/components/ui/ButtonIcon";
-import FeatureCard from "@/components/ui/FeatureCard";
 import { CreditCard, Home, Building, User, CheckCircle, ArrowRight, Calculator } from "lucide-react";
 
 export default function CreditosPage() {

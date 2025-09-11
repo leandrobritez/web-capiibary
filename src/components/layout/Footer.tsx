@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { SITE_CONFIG } from "@/lib/utils";
-import { Heart, ArrowUp, MessageCircle, Facebook, Phone, Mail, MapPin } from "lucide-react";
+import { ArrowUp, Facebook, Phone, Mail, MapPin } from "lucide-react";
 
 // WhatsApp Icon Component
 const WhatsAppIcon = ({ className = "w-6 h-6" }) => (
@@ -33,12 +33,12 @@ export default function Footer() {
     { icon: MapPin, label: "Dirección", value: "San Juan Nepomuceno, Paraguay" },
   ];
 
-  const footerLinks = [
-    { href: "/", label: "Inicio" },
-    { href: "/about", label: "Acerca de" },
-    { href: "/contact", label: "Contacto" },
-    { href: "/privacy", label: "Privacidad" },
-  ];
+  // const footerLinks = [
+  //   { href: "/", label: "Inicio" },
+  //   { href: "/about", label: "Acerca de" },
+  //   { href: "/contact", label: "Contacto" },
+  //   { href: "/privacy", label: "Privacidad" },
+  // ];
 
   return (
     <footer className="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white relative overflow-hidden">
@@ -67,9 +67,11 @@ export default function Footer() {
             >
               <div className="flex items-center space-x-3">
                 <div className="w-16 h-10 flex items-center justify-center">
-                  <img 
+                  <Image 
                     src="/images/logo-cooperativa.svg" 
-                    alt="Logo Cooperativa" 
+                    alt="Logo Cooperativa"
+                    width={64}
+                    height={40}
                     className="w-full h-full object-contain"
                   />
                 </div>

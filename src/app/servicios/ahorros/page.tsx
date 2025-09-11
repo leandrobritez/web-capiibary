@@ -3,8 +3,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ButtonIcon } from "@/components/ui/ButtonIcon";
-import FeatureCard from "@/components/ui/FeatureCard";
-import { PiggyBank, TrendingUp, Shield, Clock, Star, CheckCircle, ArrowRight, Calculator } from "lucide-react";
+import { PiggyBank, TrendingUp, Shield, Star, CheckCircle, ArrowRight, Calculator } from "lucide-react";
 
 export default function AhorrosPage() {
   const savingsTypes = [
