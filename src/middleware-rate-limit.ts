@@ -1,26 +1,18 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
-// Simple rate limiting usando headers
-const RATE_LIMIT = 100 // requests per minute
-const WINDOW_SIZE = 60 * 1000 // 1 minute in milliseconds
-
 export function middleware(request: NextRequest) {
-  // Get client IP
-  const ip = request.ip || request.headers.get('x-forwarded-for') || 'unknown'
+  // Get client IP correctly for Next.js
+  const forwarded = request.headers.get('x-forwarded-for')
+  const ip = forwarded ? forwarded.split(',')[0] : request.headers.get('x-real-ip') || 'unknown'
   
-  // Simple rate limiting logic (esto se resetea en cada deploy)
-  const now = Date.now()
-  const rateLimitKey = `rate_limit_${ip}`
-  
-  // En producción, usarías una base de datos como Redis
-  // Por ahora, solo loggeamos requests sospechosos
+  // Detect and log bot traffic
   const userAgent = request.headers.get('user-agent') || ''
   const isBot = /bot|crawler|spider|scraper/i.test(userAgent)
   
   if (isBot) {
-    console.log(`Bot detected from ${ip}: ${userAgent}`)
-    // Opcional: bloquear bots maliciosos
+    console.log(`Bot detected from ${ip}: ${userAgent.substring(0, 100)}`)
+    // En producción podrías bloquear ciertos bots:
     // return new Response('Too Many Requests', { status: 429 })
   }
   
